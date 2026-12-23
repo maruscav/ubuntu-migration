@@ -24,3 +24,16 @@ tar -czpf "$out/home.tar.gz" -C "$HOME" \
   --exclude=./.config/monitors.xml .
 
 tar -tzf "$out/home.tar.gz" >/dev/null && echo "Backup OK: $out"
+
+echo "Writing data to the drive..."
+sync
+
+echo "Unmounting in 5 seconds (Ctrl+C to cancel)..."
+sleep 5
+dev="$(findmnt -n -o SOURCE --target "$dest")"
+case "$(findmnt -n -o TARGET --target "$dest")" in
+  /run/media/*|/media/*)
+    udisksctl unmount -b "$dev" && echo "Safe to unplug." ;;
+  *)
+    echo "Not a removable drive, left mounted." ;;
+esac
