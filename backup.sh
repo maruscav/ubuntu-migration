@@ -17,6 +17,7 @@ ls -A /opt /usr/local/bin ~/.local/bin > "$out/manual-installs.txt" 2>/dev/null 
 # Third-party repositories and scheduled jobs
 cp -r /etc/apt/sources.list.d "$out/apt-sources"
 crontab -l > "$out/crontab.txt" 2>/dev/null || true
+dconf dump / > "$out/gnome-settings.ini"
 
 # Whole home folder, including dotfiles, SSH keys and the Firefox profile
 tar -czpf "$out/home.tar.gz" -C "$HOME" \
