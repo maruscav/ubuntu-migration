@@ -10,7 +10,7 @@ pkgs=()
 while read -r p; do
   # Skip kernel, driver and boot packages tied to the old hardware
   case "$p" in linux-*|nvidia-*|*-microcode|grub*|shim*) continue ;; esac
-  if apt-cache policy "$p" | grep -q 'Candidate: [^(]'; then
+  if [ -n "$(apt-cache madison "$p")" ]; then
     pkgs+=("$p")
   else
     echo "$p" >> ~/apt-skipped.txt
