@@ -27,5 +27,6 @@ done < "$src/apt-manual.txt"
 sudo apt install "${pkgs[@]}"
 
 tar -xzpf "$src/home.tar.gz" -C "$HOME"
+[ -f "$src/gnome-settings.ini" ] && dconf load / < "$src/gnome-settings.ini"
 
 echo "Done. Check ~/apt-skipped.txt, then log out and back in."
